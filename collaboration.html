@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Collaboration | Yen-Wen Lu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700,800&family=Merriweather:wght@700&family=Noto+Sans+TC:wght@400;600;700,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="map.css">
+</head>
+<body>
+  <div id="header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">COLLABORATION</p>
+        <h1 id="title"></h1>
+        <p id="lead"></p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <p class="kicker">HOSTING THE NEXT GENERATION</p>
+        <h2 id="mapTitle"></h2>
+        <p class="intro" id="mapText"></p>
+        <img class="collab-map" src="assets/brand/collaboration-world-map.svg" alt="World map of international student and collaboration routes">
+        <div class="country-list">
+          <span>Thailand · KKU</span>
+          <span>India · IIPP / TEEP</span>
+          <span>Mongolia · MUST</span>
+          <span>United States · UT Austin</span>
+          <span>Canada · U of T</span>
+          <span>Vietnam · HCMUT</span>
+          <span>Malaysia · UM</span>
+          <span>Japan / Philippines · exchange network</span>
+        </div>
+        <div class="visit-grid">
+          <article><b>Thailand</b><p>Khon Kaen University faculty and students visited NTU in 2025; the exchange continues with Medical Technology students in 2026.</p></article>
+          <article><b>India</b><p>Visiting students connect flexible sensing and real-time physiological monitoring through India-Taiwan research routes such as IIPP / TEEP.</p></article>
+          <article><b>Research network</b><p>Mongolia, North America, and Southeast Asia links bring new questions, methods, and people into the lab.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section soft">
+      <div class="container story-grid" id="cards"></div>
+    </section>
+  </main>
+  <div id="footer"></div>
+  <script>window.BASE="";</script>
+  <script src="app.js"></script>
+  <script>
+    initShell();
+    title.textContent = tx("Collaboration for technical breakthroughs and student growth","為技術突破與學生培育而合作");
+    lead.textContent = tx("We seek collaborations where a real problem can sharpen the research, open a validation route, and give Taiwan and international students a chance to build useful evidence.","我們尋找能讓真實問題推進研究、開啟驗證路徑，並讓台灣與國際學生建立有用證據的合作。");
+    mapTitle.textContent = tx("International routes for students and research questions","連結學生與研究問題的國際路徑");
+    mapText.textContent = tx("From short visits to multi-month research stays, students and colleagues join projects through safety training, hands-on work, weekly discussion, and shared responsibility for a real research question.","從短期參訪到數個月的研究駐點，學生與夥伴透過安全訓練、實作、定期討論與共同負責真實研究問題，加入專題。");
+    const a = [
+      ["Academic collaboration","學術合作","Joint questions, visiting students, shared methods, and co-developed evidence.","共同問題、訪問學生、共享方法與一起建立的證據。"],
+      ["Clinical collaboration","臨床合作","Patient-facing constraints help sensing systems move from signal quality to useful decisions.","臨床限制協助感測系統從訊號品質走向有用決策。"],
+      ["Industry partnership","產學合作","Manufacturing, workflow, reliability, and validation define whether a device can leave the lab.","製程、流程、可靠度與驗證，決定裝置能否走出實驗室。"],
+      ["International programs","國際計畫","Exchange students and visiting researchers add culture, methods, and new ways to ask questions.","交換生與訪問研究者帶來文化、方法與新的提問方式。"],
+      ["Strategic research","策略研究","We look for problems where mechanical, mechatronic, biomedical, and data-science tools can meet.","我們尋找機械、機電、生醫與數據科學工具能交會的問題。"],
+      ["Technology translation","技術轉譯","A breakthrough matters when evidence, users, and implementation conditions can be brought together.","當證據、使用者與實作條件能被放在一起時，技術突破才有意義。"]
+    ];
+    cards.innerHTML = a.map(x => `<article class="story-card"><h3>${tx(x[0],x[1])}</h3><p>${tx(x[2],x[3])}</p></article>`).join("");
+  </script>
+</body>
+</html>
